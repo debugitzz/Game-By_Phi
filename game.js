@@ -1,18 +1,18 @@
 // Dữ liệu game: 10 bộ ảnh/keyword từ danh sách bạn cung cấp (đã kèm các Antonym phù hợp)
 // VUI LÒNG THAY THẾ URL ANH CỦA BẠN TRƯỚC KHI CHƠI
 const GAME_DATA = [
-    { id: 1, keyword: "COLLEAGUE", image: "ảnh/COLLEAGUE.jpg", antonym: "EMPLOYEE" },
-    { id: 2, keyword: "EMPLOYEE", image: "ảnh/EMPLOYEE.jpg", antonym: "EMPLOYER" },
-    { id: 3, keyword: "EMPLOYER", image: "ảnh/EMPLOYER.jpg", antonym: "RIVAL" },
-    { id: 4, keyword: "JOB", image: "ảnh/JOB.jpg", antonym: "SUBORDINATE" },
-    { id: 5, keyword: "MANAGER", image: "ảnh/MANAGER.jpg", antonym: "DEBT" },
-    { id: 6, keyword: "OCCUPATION", image: "ảnh/OCCUPATION.jpg", antonym: "LOSS" },
-    { id: 7, keyword: "Overtime", image: "ảnh/Overtime.jpg", antonym: "EXPENSE" },
-    { id: 8, keyword: "RECRUIT", image: "ảnh/RECRUIT.jpg", antonym: "FIRE" },
-    { id: 9, keyword: "SALARY", image: "ảnh/SALARY.jpg", antonym: "FAIL" },
-    { id: 10, keyword: "skill", image: "ảnh/skill.jpg", antonym: "RETIREMENT" },
-    { id: 11, keyword: "task", image: "ảnh/task.jpg", antonym: "RETIREMENT" },
-    { id: 12, keyword: "WAGE", image: "ảnh/WAGE.jpg", antonym: "RETIREMENT" },
+    { id: 1, keyword: "COLLEAGUE", image: "image/COLLEAGUE.jpg", antonym: "EMPLOYEE" },
+    { id: 2, keyword: "EMPLOYEE", image: "image/EMPLOYEE.jpg", antonym: "EMPLOYER" },
+    { id: 3, keyword: "EMPLOYER", image: "image/EMPLOYER.jpg", antonym: "RIVAL" },
+    { id: 4, keyword: "JOB", image: "image/JOB.jpg", antonym: "SUBORDINATE" },
+    { id: 5, keyword: "MANAGER", image: "image/MANAGER.jpg", antonym: "DEBT" },
+    { id: 6, keyword: "OCCUPATION", image: "image/OCCUPATION.jpg", antonym: "LOSS" },
+    { id: 7, keyword: "Overtime", image: "image/Overtime.jpg", antonym: "EXPENSE" },
+    { id: 8, keyword: "RECRUIT", image: "image/RECRUIT.jpg", antonym: "FIRE" },
+    { id: 9, keyword: "SALARY", image: "image/SALARY.jpg", antonym: "FAIL" },
+    { id: 10, keyword: "skill", image: "image/skill.jpg", antonym: "RETIREMENT" },
+    { id: 11, keyword: "task", image: "image/task.jpg", antonym: "RETIREMENT" },
+    { id: 12, keyword: "WAGE", image: "image/WAGE.jpg", antonym: "RETIREMENT" },
 ];
 
 // Khởi tạo trạng thái game
@@ -306,17 +306,24 @@ openHintBtn.addEventListener('click', () => {
     nextTurnBtn.style.display = 'block';
 });
 
-// 10a. Trả lời ĐÚNG (1-2, 3-4) - CỘNG ĐIỂM BẰNG XÚC XẮC
+// 10a. Trả lời ĐÚNG (1-2, 3-4) - CỘNG ĐIỂM BẰNG XÚC XẮC TRỪ SỐ LẦN GỢI Ý
 correctBtn.addEventListener('click', () => {
     if (diceResult === 5 || diceResult === 6) {
         alert("Lỗi: Đang ở chế độ Đặt Câu. Vui lòng sử dụng nút 'Xác nhận Điểm'.");
         return;
     }
     
-    const points = diceResult; // Điểm thưởng bằng giá trị xúc xắc
+    // PHẦN LOGIC SỬA ĐỔI: TÍNH ĐIỂM THƯỞNG
+    // Điểm thưởng = (Giá trị Xúc Xắc) - (Số lần mở gợi ý)
+    const penalty = hintCount; // Số điểm bị trừ bằng số lần mở gợi ý (1 lần -> -1, 2 lần -> -2)
+    const basePoints = diceResult;
+    
+    // Đảm bảo điểm thưởng không bị âm (Điểm thưởng tối thiểu là 0)
+    const points = Math.max(0, basePoints - penalty); 
     
     scoreAndCleanup(points);
-    const message = `CHÍNH XÁC! Đội ${teams[currentTeamIndex].id} được cộng ${points} điểm (bằng giá trị xúc xắc)!`;
+    
+    let message = `CHÍNH XÁC! Đội ${teams[currentTeamIndex].id} được cộng ${points} điểm (bằng ${basePoints} điểm gốc - ${penalty} điểm phạt vì gợi ý).`;
     
     revealAnswer(true, keywordToGuess, message);
 });
