@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game By Nguyen Van Phi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <audio id="game-bgm" autoplay loop>
+        <source src="ảnh/Proud Of You - Fiona Fung (Lyrics & Vietsub).mp3" type="audio/mpeg"> 
+        Trình duyệt của bạn không hỗ trợ phần tử audio.
+    </audio>
+    <div class="container">
+        <h1>Phi x ChatGPT Gemini Grok DeepSeek</h1>
+
+        <div class="score-board">
+            <h2>BẢNG ĐIỂM</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Đội</th>
+                        <th>Điểm</th>
+                        <th>Lượt Chơi</th>
+                    </tr>
+                </thead>
+                <tbody id="scores-body">
+                    <tr><td>Đội 1</td><td id="score-1">0</td><td id="turn-1">0</td></tr>
+                    <tr><td>Đội 2</td><td id="score-2">0</td><td id="turn-2">0</td></tr>
+                    <tr><td>Đội 3</td><td id="score-3">0</td><td id="turn-3">0</td></tr>
+                    <tr><td>Đội 4</td><td id="score-4">0</td><td id="turn-4">0</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="image-gallery">
+            <h2>🖼️ CHỌN ẢNH</h2>
+            <div id="image-grid">
+            </div>
+        </div>
+
+        <div class="control-panel">
+            <h3 id="current-team-display">Đến lượt: Đội 1</h3>
+            <button id="roll-dice-btn" style="display: none;">🎲 Lắc Xúc Xắc</button>
+            <div id="dice-result"></div>
+            
+            <div id="question-area" style="display: none;">
+                <h4 id="game-type-title">YÊU CẦU: <span id="game-type"></span></h4>
+                <div id="image-display"></div>
+                
+                <p>Từ gợi ý: <span id="keyword-hint"></span></p>
+
+                <div id="timer-display">Thời gian: 10s</div>
+                
+                <div id="scoring-controls" style="display: none; margin-top: 15px;">
+                    <button id="open-hint-btn" disabled>Mở 1 Chữ (Max 2, -1 Điểm)</button>
+                    <button id="correct-answer-btn">Đáp án ĐÚNG (+Điểm)</button>
+                    <button id="incorrect-answer-btn">Trả lời SAI (+0 Điểm)</button>
+                    
+                    <div id="sentence-scoring" style="display: none; margin-top: 10px;">
+                        <input type="number" id="teacher-score-input" min="5" max="10" placeholder="Điểm Đặt Câu (5-10)">
+                        <button id="submit-teacher-score-btn">Xác nhận Điểm</button>
+                    </div>
+                </div>
+
+                <div id="feedback"></div>
+            </div>
+            
+            <button id="next-turn-btn" style="display: none;">▶️ Chuyển Lượt</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

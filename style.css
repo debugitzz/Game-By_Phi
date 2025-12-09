@@ -1,0 +1,233 @@
+/* --- 1. Cải thiện Layout Chung và Container --- */
+:root {
+    --primary-color: #007bff; /* Xanh chính */
+    --secondary-color: #6c757d; /* Xám phụ */
+    --success-color: #28a745; /* Xanh lá */
+    --warning-color: #ffc107; /* Vàng */
+    --danger-color: #dc3545; /* Đỏ */
+    --info-color: #17a2b8; /* Xanh lơ */
+    --background-light: #f4f4f9;
+    --background-dark: #e9ecef;
+    --card-bg: #ffffff;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    
+    /* === BẮT ĐẦU PHẦN THÊM BACKGROUND === */
+    /* Link hình nền mẫu (chủ đề công việc/văn phòng) */
+    background-image: url('ảnh/background goku.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-position: center center;
+    /* Có thể thêm màu phủ mờ nếu hình nền quá sáng */
+    /* background-color: rgba(0, 0, 0, 0.3); */
+    
+    color: #333;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    min-height: 100vh;
+}
+/* === KẾT THÚC PHẦN THÊM BACKGROUND === */
+
+.container {
+    max-width: 1400px; /* Mở rộng chiều rộng tối đa */
+    margin: 40px auto; /* Thêm margin trên dưới */
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15); /* Bóng đổ mềm mại hơn */
+}
+
+h1 {
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    font-size: 2.5em;
+    border-bottom: 2px solid var(--warning-color);
+    padding-bottom: 10px;
+}
+
+/* --- 2. Bảng Điểm (Score Board) --- */
+.score-board {
+    margin-bottom: 30px;
+}
+
+.score-board table {
+    width: 100%;
+    border-collapse: separate; /* Dùng separate để tạo khoảng cách bo góc */
+    border-spacing: 0;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.score-board th, .score-board td {
+    border: none;
+    padding: 12px 8px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+.score-board th {
+    background-color: var(--primary-color);
+    color: white;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.score-board tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+/* --- 3. Lưới Ảnh (Image Grid) --- */
+#image-grid {
+    display: grid;
+    /* Chia thành 6 cột để tối ưu cho 12 ảnh (2 hàng 6 ảnh) */
+    grid-template-columns: repeat(6, 1fr); 
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.image-button {
+    /* Tăng kích thước khung ảnh theo yêu cầu trước */
+    width: 100%; /* Dùng 100% để tự điều chỉnh theo grid */
+    padding: 0; 
+    aspect-ratio: 1 / 1; /* Giữ tỷ lệ 1:1 */
+    border: 3px solid var(--primary-color);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative; 
+    background: var(--card-bg);
+    overflow: hidden;
+}
+
+.image-button img {
+    /* Tăng kích thước ảnh bên trong */
+    width: 100%;
+    height: 100%; 
+    object-fit: cover;
+    display: block;
+    border-radius: 8px;
+    opacity: 0.9;
+    transition: opacity 0.3s;
+}
+
+.image-button:hover:not(:disabled) img {
+    opacity: 1;
+}
+
+.image-button span.label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-size: 1.1em;
+    font-weight: bold;
+    z-index: 10; /* Đảm bảo label nằm trên ảnh */
+}
+
+/* Trạng thái ảnh */
+.image-button:disabled {
+    border-color: var(--secondary-color);
+    opacity: 0.6;
+    cursor: not-allowed;
+    filter: grayscale(80%); /* Xám hóa ảnh đã chơi */
+}
+
+.image-button.selected {
+    border-color: var(--warning-color);
+    box-shadow: 0 0 15px rgba(255, 193, 7, 0.8);
+    transform: scale(1.05); /* Phóng to nhẹ ảnh đã chọn */
+}
+
+/* --- 4. Khu vực Câu hỏi & Điều khiển --- */
+#question-area {
+    margin-top: 40px;
+    padding: 25px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    background-color: var(--background-dark);
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.05);
+}
+
+#image-display img {
+    /* Kích thước ảnh lớn trong khu vực câu hỏi */
+    max-width: 450px; 
+    max-height: 350px;
+    width: 100%;
+    height: auto;
+    margin: 20px auto;
+    border: 5px solid var(--primary-color);
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+#keyword-hint {
+    font-size: 2em;
+    letter-spacing: 5px;
+    margin: 15px 0;
+    color: #495057;
+    font-weight: 700;
+}
+
+.control-panel {
+    margin-top: 30px;
+    padding: 20px;
+    border: none; /* Loại bỏ border */
+    border-radius: 10px;
+    background-color: var(--card-bg); /* Nền trắng để nổi bật nút */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Nút điều khiển chung */
+.control-panel button {
+    padding: 12px 25px;
+    margin: 8px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    border-radius: 6px;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.control-panel button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.control-panel button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Màu nút */
+#roll-dice-btn { background-color: var(--warning-color); color: #333; }
+#open-hint-btn { background-color: var(--info-color); color: white; }
+#correct-answer-btn { background-color: var(--success-color); color: white; }
+#incorrect-answer-btn { background-color: var(--danger-color); color: white; }
+#submit-teacher-score-btn { background-color: var(--primary-color); color: white; }
+#next-turn-btn { background-color: var(--secondary-color); color: white; }
+
+#feedback {
+    margin-top: 15px;
+    font-weight: 700;
+    font-size: 1.2em;
+    color: var(--danger-color); /* Dùng màu nổi bật cho feedback */
+}
+
+#timer-display {
+    font-size: 1.5em;
+    margin: 10px 0;
+    color: var(--danger-color);
+}
